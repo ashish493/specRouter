@@ -1,0 +1,13 @@
+{
+  "name": "mock",
+  "backend": "mock",
+  "model": "mock",
+  "methods": ["off", "ngram", "draft"],
+  "concurrency": [1, 4, 16],
+  "repeats": 1,
+  "max_tokens": 64,
+  "min_requests": 8,
+  "requests_per_slot": 2,
+  "warmup_requests": 4,
+  "startup_timeout_s": 60
+}

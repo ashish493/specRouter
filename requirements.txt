@@ -1,0 +1,8 @@
+# Laptop (analysis, mock testing, workload build). vLLM itself runs only on Kaggle.
+httpx
+numpy
+matplotlib
+datasets
+fastapi
+uvicorn
+pytest

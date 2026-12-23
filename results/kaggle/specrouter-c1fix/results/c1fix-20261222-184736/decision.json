@@ -1,0 +1,118 @@
+{
+  "verdicts": {
+    "as_run": {
+      "ok": true,
+      "server_args": [
+        "--dtype",
+        "half",
+        "--max-model-len",
+        "4096",
+        "--gpu-memory-utilization",
+        "0.88",
+        "--generation-config",
+        "vllm",
+        "--max-num-batched-tokens",
+        "8192"
+      ],
+      "startup_s": 208.09603103199998,
+      "c1_tail_tpot": 0.03983057299145306,
+      "c2_tpot": 0.02956087864613669,
+      "ratio": 1.347408291487253,
+      "slow": false
+    },
+    "no_async_scheduling": {
+      "ok": true,
+      "server_args": [
+        "--dtype",
+        "half",
+        "--max-model-len",
+        "4096",
+        "--gpu-memory-utilization",
+        "0.88",
+        "--generation-config",
+        "vllm",
+        "--max-num-batched-tokens",
+        "8192",
+        "--no-async-scheduling"
+      ],
+      "startup_s": 136.24948770000003,
+      "c1_tail_tpot": 0.030621698270440433,
+      "c2_tpot": 0.03071115533454293,
+      "ratio": 0.9970871475485692,
+      "slow": false
+    },
+    "default_batched_tokens": {
+      "ok": true,
+      "server_args": [
+        "--dtype",
+        "half",
+        "--max-model-len",
+        "4096",
+        "--gpu-memory-utilization",
+        "0.88",
+        "--generation-config",
+        "vllm"
+      ],
+      "startup_s": 121.98487963000002,
+      "c1_tail_tpot": 0.03705989763522048,
+      "c2_tpot": 0.02943048679052927,
+      "ratio": 1.2592349524828912,
+      "slow": false
+    },
+    "piecewise_cudagraphs": {
+      "ok": true,
+      "server_args": [
+        "--dtype",
+        "half",
+        "--max-model-len",
+        "4096",
+        "--gpu-memory-utilization",
+        "0.88",
+        "--generation-config",
+        "vllm",
+        "--max-num-batched-tokens",
+        "8192",
+        "--compilation-config",
+        "{\"cudagraph_mode\": \"PIECEWISE\"}"
+      ],
+      "startup_s": 134.16989565699987,
+      "c1_tail_tpot": 0.03443234669230753,
+      "c2_tpot": 0.02959053778823505,
+      "ratio": 1.1636269316469654,
+      "slow": false
+    },
+    "model_generation_config": {
+      "ok": true,
+      "server_args": [
+        "--dtype",
+        "half",
+        "--max-model-len",
+        "4096",
+        "--gpu-memory-utilization",
+        "0.88",
+        "--max-num-batched-tokens",
+        "8192"
+      ],
+      "startup_s": 134.20826384400016,
+      "c1_tail_tpot": 0.03440799973170753,
+      "c2_tpot": 0.02968821675932788,
+      "ratio": 1.1589783249914032,
+      "slow": false
+    }
+  },
+  "fix": "as_run",
+  "reason": "original flags were not slow this time",
+  "server_args": [
+    "--dtype",
+    "half",
+    "--max-model-len",
+    "4096",
+    "--gpu-memory-utilization",
+    "0.88",
+    "--generation-config",
+    "vllm",
+    "--max-num-batched-tokens",
+    "8192"
+  ],
+  "gpu": "0, Tesla T4, 0 MiB, 15360 MiB\n1, Tesla T4, 0 MiB, 15360 MiB"
+}

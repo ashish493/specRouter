@@ -1,0 +1,20 @@
+{
+  "name": "c1fix",
+  "entry": "specrouter.diagnose",
+  "base": "sweep_full.json",
+  "diag": {
+    "class": "math",
+    "c1_requests": 10,
+    "c2_requests": 8,
+    "slow_ratio": 1.5,
+    "variants": [
+      {"name": "as_run"},
+      {"name": "no_async_scheduling", "add": ["--no-async-scheduling"]},
+      {"name": "default_batched_tokens", "drop": ["--max-num-batched-tokens"]},
+      {"name": "piecewise_cudagraphs", "add": ["--compilation-config", "{\"cudagraph_mode\": \"PIECEWISE\"}"]},
+      {"name": "model_generation_config", "drop": ["--generation-config"]}
+    ],
+    "fix_preference": ["no_async_scheduling", "default_batched_tokens", "piecewise_cudagraphs", "model_generation_config"]
+  },
+  "rerun": {"concurrency": [1], "warmup_concurrency": 32}
+}

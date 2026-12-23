@@ -1,0 +1,93 @@
+{
+  "same_wording": {
+    "n": 600,
+    "accuracy": 0.9766666666666667,
+    "per_class": {
+      "code_edit": 1.0,
+      "doc_qa": 0.9533333333333334,
+      "math": 0.9533333333333334,
+      "open_chat": 1.0
+    },
+    "by_form": {
+      "code_edit / benchmark template": {
+        "accuracy": 1.0,
+        "n": 150
+      },
+      "doc_qa / benchmark template": {
+        "accuracy": 0.9533333333333334,
+        "n": 150
+      },
+      "math / benchmark template": {
+        "accuracy": 0.9533333333333334,
+        "n": 150
+      },
+      "open_chat / benchmark template": {
+        "accuracy": 1.0,
+        "n": 150
+      }
+    },
+    "confusion": {
+      "doc_qa -> open_chat": 7,
+      "math -> open_chat": 7
+    },
+    "same_method": {
+      "2": 0.9883333333333333,
+      "4": 0.9883333333333333,
+      "8": 0.9883333333333333,
+      "16": 1.0,
+      "32": 1.0
+    }
+  },
+  "different_wording": {
+    "n": 600,
+    "accuracy": 0.7883333333333333,
+    "per_class": {
+      "code_edit": 1.0,
+      "doc_qa": 0.4533333333333333,
+      "math": 0.7,
+      "open_chat": 1.0
+    },
+    "by_form": {
+      "code_edit / bare fence": {
+        "accuracy": 1.0,
+        "n": 75
+      },
+      "code_edit / no fence": {
+        "accuracy": 1.0,
+        "n": 75
+      },
+      "doc_qa / Context:/Q: labels": {
+        "accuracy": 0.9066666666666666,
+        "n": 75
+      },
+      "doc_qa / unlabelled text": {
+        "accuracy": 0.0,
+        "n": 75
+      },
+      "math / bare question": {
+        "accuracy": 0.68,
+        "n": 75
+      },
+      "math / show your work": {
+        "accuracy": 0.72,
+        "n": 75
+      },
+      "open_chat / prefixed": {
+        "accuracy": 1.0,
+        "n": 150
+      }
+    },
+    "confusion": {
+      "doc_qa -> math": 4,
+      "doc_qa -> open_chat": 78,
+      "math -> open_chat": 45
+    },
+    "same_method": {
+      "2": 0.8633333333333333,
+      "4": 0.8633333333333333,
+      "8": 0.8633333333333333,
+      "16": 1.0,
+      "32": 1.0
+    }
+  }
+}

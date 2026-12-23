@@ -1,0 +1,52 @@
+[
+  {
+    "concurrency": 2,
+    "draft": 109.0526304992153,
+    "ngram": 98.91451355994737,
+    "off": 53.1817843685991,
+    "suffix": 105.73742306850956,
+    "router": 125.646515617998,
+    "best_fixed": "draft",
+    "router_vs_best_fixed_pct": 15.216400597418067
+  },
+  {
+    "concurrency": 4,
+    "draft": 171.56554548510536,
+    "ngram": 147.6471204881171,
+    "off": 87.43695075716361,
+    "suffix": 167.07387917664192,
+    "router": 198.69989924520274,
+    "best_fixed": "draft",
+    "router_vs_best_fixed_pct": 15.815736011198744
+  },
+  {
+    "concurrency": 8,
+    "draft": 284.9659964978178,
+    "ngram": 244.31983645504903,
+    "off": 178.10713376061898,
+    "suffix": 258.0463128633541,
+    "router": 319.54015920542497,
+    "best_fixed": "draft",
+    "router_vs_best_fixed_pct": 12.132732723383688
+  },
+  {
+    "concurrency": 16,
+    "draft": 417.905302055439,
+    "ngram": 351.11619384591023,
+    "off": 315.22598236696206,
+    "suffix": 329.86607829050956,
+    "router": 447.34195890783775,
+    "best_fixed": "draft",
+    "router_vs_best_fixed_pct": 7.043858191704322
+  },
+  {
+    "concurrency": 32,
+    "draft": 587.1729006285015,
+    "ngram": 478.40933004011526,
+    "off": 493.7649650061907,
+    "suffix": 415.7428275152095,
+    "router": 610.2194180125637,
+    "best_fixed": "draft",
+    "router_vs_best_fixed_pct": 3.9249967700133226
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "code_edit@2": "suffix",
+  "code_edit@4": "suffix",
+  "code_edit@8": "suffix",
+  "code_edit@16": "suffix",
+  "code_edit@32": "suffix",
+  "doc_qa@2": "suffix",
+  "doc_qa@4": "suffix",
+  "doc_qa@8": "suffix",
+  "doc_qa@16": "ngram",
+  "doc_qa@32": "draft",
+  "math@2": "draft",
+  "math@4": "draft",
+  "math@8": "draft",
+  "math@16": "draft",
+  "math@32": "draft",
+  "open_chat@2": "draft",
+  "open_chat@4": "draft",
+  "open_chat@8": "draft",
+  "open_chat@16": "draft",
+  "open_chat@32": "off"
+}

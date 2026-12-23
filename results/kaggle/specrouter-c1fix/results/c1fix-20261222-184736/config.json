@@ -1,0 +1,98 @@
+{
+  "name": "c1fix",
+  "entry": "specrouter.diagnose",
+  "base": "sweep_full.json",
+  "diag": {
+    "class": "math",
+    "c1_requests": 10,
+    "c2_requests": 8,
+    "slow_ratio": 1.5,
+    "variants": [
+      {
+        "name": "as_run"
+      },
+      {
+        "name": "no_async_scheduling",
+        "add": [
+          "--no-async-scheduling"
+        ]
+      },
+      {
+        "name": "default_batched_tokens",
+        "drop": [
+          "--max-num-batched-tokens"
+        ]
+      },
+      {
+        "name": "piecewise_cudagraphs",
+        "add": [
+          "--compilation-config",
+          "{\"cudagraph_mode\": \"PIECEWISE\"}"
+        ]
+      },
+      {
+        "name": "model_generation_config",
+        "drop": [
+          "--generation-config"
+        ]
+      }
+    ],
+    "fix_preference": [
+      "no_async_scheduling",
+      "default_batched_tokens",
+      "piecewise_cudagraphs",
+      "model_generation_config"
+    ]
+  },
+  "rerun": {
+    "concurrency": [
+      1
+    ],
+    "warmup_concurrency": 32
+  },
+  "base_config": {
+    "name": "full",
+    "backend": "vllm",
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "draft_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "server_args": [
+      "--dtype",
+      "half",
+      "--max-model-len",
+      "4096",
+      "--gpu-memory-utilization",
+      "0.88",
+      "--generation-config",
+      "vllm",
+      "--max-num-batched-tokens",
+      "8192"
+    ],
+    "methods": [
+      "off",
+      "ngram",
+      "draft",
+      "suffix"
+    ],
+    "classes": [
+      "code_edit",
+      "doc_qa",
+      "math",
+      "open_chat"
+    ],
+    "concurrency": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "repeats": 2,
+    "max_tokens": 256,
+    "min_requests": 16,
+    "requests_per_slot": 4,
+    "warmup_requests": 40,
+    "startup_timeout_s": 1800,
+    "port": 8100
+  }
+}

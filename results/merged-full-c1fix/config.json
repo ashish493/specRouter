@@ -1,0 +1,45 @@
+{
+  "name": "full",
+  "backend": "vllm",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "draft_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "server_args": [
+    "--dtype",
+    "half",
+    "--max-model-len",
+    "4096",
+    "--gpu-memory-utilization",
+    "0.88",
+    "--generation-config",
+    "vllm",
+    "--max-num-batched-tokens",
+    "8192"
+  ],
+  "methods": [
+    "off",
+    "ngram",
+    "draft",
+    "suffix"
+  ],
+  "classes": [
+    "code_edit",
+    "doc_qa",
+    "math",
+    "open_chat"
+  ],
+  "concurrency": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "repeats": 2,
+  "max_tokens": 256,
+  "min_requests": 16,
+  "requests_per_slot": 4,
+  "warmup_requests": 40,
+  "startup_timeout_s": 1800,
+  "port": 8100
+}

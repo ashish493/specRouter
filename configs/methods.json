@@ -1,0 +1,20 @@
+{
+  "off": null,
+  "ngram": {
+    "method": "ngram",
+    "num_speculative_tokens": 4,
+    "prompt_lookup_max": 4,
+    "prompt_lookup_min": 2
+  },
+  "draft": {
+    "method": "draft_model",
+    "model": "{draft_model}",
+    "num_speculative_tokens": 4
+  },
+  "suffix": {
+    "method": "suffix",
+    "num_speculative_tokens": 8,
+    "suffix_decoding_corpus_tokens": 0
+  },
+  "off_noasync": null
+}

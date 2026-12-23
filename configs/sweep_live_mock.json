@@ -1,0 +1,19 @@
+{
+  "name": "live-mock",
+  "entry": "specrouter.live",
+  "base": "sweep_mock.json",
+  "rates": "live_rates.json",
+  "gpus": ["0", "1"],
+  "setups": [
+    {"name": "draft_x2", "backends": ["draft", "draft"], "policies": ["least_loaded"]},
+    {"name": "draft_suffix", "backends": ["draft", "suffix"], "policies": ["router", "least_loaded"]},
+    {"name": "suffix_x2", "backends": ["suffix", "suffix"], "policies": ["least_loaded"]},
+    {"name": "off_x2", "backends": ["off", "off"], "policies": ["least_loaded"]}
+  ],
+  "concurrency": [4, 16],
+  "repeats": 1,
+  "min_requests": 8,
+  "requests_per_slot": 2,
+  "server_warmup_requests": 4,
+  "server_warmup_concurrency": 4
+}

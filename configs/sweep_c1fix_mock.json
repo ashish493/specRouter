@@ -1,0 +1,15 @@
+{
+  "name": "c1fix-mock",
+  "entry": "specrouter.diagnose",
+  "base": "sweep_mock.json",
+  "diag": {
+    "class": "math",
+    "c1_requests": 4,
+    "c2_requests": 4,
+    "variants": [
+      {"name": "as_run"},
+      {"name": "no_async_scheduling", "add": ["--no-async-scheduling"]}
+    ]
+  },
+  "rerun": {"concurrency": [1], "warmup_concurrency": 4, "repeats": 1}
+}

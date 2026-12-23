@@ -1,0 +1,53 @@
+{
+  "name": "full7b",
+  "backend": "vllm",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "draft_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "cuda_visible_devices": "0,1",
+  "server_args": [
+    "--dtype",
+    "half",
+    "--tensor-parallel-size",
+    "2",
+    "--max-model-len",
+    "4096",
+    "--gpu-memory-utilization",
+    "0.88",
+    "--generation-config",
+    "vllm",
+    "--max-num-batched-tokens",
+    "8192"
+  ],
+  "methods": [
+    "off",
+    "off_noasync",
+    "ngram",
+    "suffix"
+  ],
+  "classes": [
+    "code_edit",
+    "doc_qa",
+    "math",
+    "open_chat"
+  ],
+  "concurrency": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32
+  ],
+  "repeats": 2,
+  "max_tokens": 256,
+  "min_requests": 16,
+  "requests_per_slot": 4,
+  "warmup_requests": 40,
+  "startup_timeout_s": 2400,
+  "method_server_args": {
+    "off_noasync": [
+      "--no-async-scheduling"
+    ]
+  },
+  "notes": "draft_model is refused on 7B: vLLM requires equal vocab sizes (7B 152064, 0.5B 151936). off_noasync is a second baseline: the single-request stall on 'off' disappears with async scheduling off."
+}

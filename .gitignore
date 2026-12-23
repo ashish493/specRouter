@@ -1,0 +1,20 @@
+.venv/
+.cache/
+.tmp/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# results: keep reports, charts, tables and configs; leave out raw per-request dumps and logs
+results/**/raw.jsonl
+results/**/logs/
+results/**/*.log
+results/**/pip_install.log
+results/**/diag.jsonl
+results/live-mock-test/
+results/*mock*/
+
+# credentials: never commit
+.kaggle
+kaggle.json
+.env

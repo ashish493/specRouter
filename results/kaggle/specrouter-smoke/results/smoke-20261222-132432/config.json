@@ -1,0 +1,35 @@
+{
+  "name": "smoke",
+  "backend": "vllm",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "draft_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "server_args": [
+    "--dtype",
+    "half",
+    "--max-model-len",
+    "4096",
+    "--gpu-memory-utilization",
+    "0.85"
+  ],
+  "methods": [
+    "off",
+    "ngram",
+    "draft",
+    "suffix"
+  ],
+  "classes": [
+    "code_edit",
+    "open_chat"
+  ],
+  "concurrency": [
+    1,
+    4
+  ],
+  "repeats": 1,
+  "max_tokens": 128,
+  "min_requests": 8,
+  "requests_per_slot": 2,
+  "warmup_requests": 4,
+  "startup_timeout_s": 1200,
+  "port": 8100
+}

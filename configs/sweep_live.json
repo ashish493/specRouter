@@ -1,0 +1,20 @@
+{
+  "name": "live",
+  "entry": "specrouter.live",
+  "base": "sweep_full.json",
+  "variant": {"name": "as_run"},
+  "rates": "live_rates.json",
+  "gpus": ["0", "1"],
+  "setups": [
+    {"name": "draft_x2", "backends": ["draft", "draft"], "policies": ["least_loaded"]},
+    {"name": "draft_suffix", "backends": ["draft", "suffix"], "policies": ["router", "least_loaded"]},
+    {"name": "suffix_x2", "backends": ["suffix", "suffix"], "policies": ["least_loaded"]},
+    {"name": "off_x2", "backends": ["off", "off"], "policies": ["least_loaded"]}
+  ],
+  "concurrency": [4, 8, 16, 32, 64],
+  "repeats": 3,
+  "min_requests": 48,
+  "requests_per_slot": 6,
+  "server_warmup_requests": 40,
+  "server_warmup_concurrency": 32
+}
